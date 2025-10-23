@@ -31,6 +31,10 @@ export function renderAuthPageComponent({ appEl, setUser }) {
    * В зависимости от значения `isLoginMode` отображает соответствующий интерфейс.
    */
   const renderForm = () => {
+    console.log(
+      "Рендерим форму в режиме:",
+      isLoginMode ? "Вход" : "Регистрация"
+    );
     const appHtml = `
       <div class="page-container">
           <div class="header-container"></div>
@@ -106,12 +110,12 @@ export function renderAuthPageComponent({ appEl, setUser }) {
         const password = document.getElementById("password-input").value;
 
         if (!login) {
-          alert("Введите логин");
+          setError("Введите логин");
           return;
         }
 
         if (!password) {
-          alert("Введите пароль");
+          setError("Введите пароль");
           return;
         }
 
@@ -130,22 +134,22 @@ export function renderAuthPageComponent({ appEl, setUser }) {
         const password = document.getElementById("password-input").value;
 
         if (!name) {
-          alert("Введите имя");
+          setError("Введите имя");
           return;
         }
 
         if (!login) {
-          alert("Введите логин");
+          setError("Введите логин");
           return;
         }
 
         if (!password) {
-          alert("Введите пароль");
+          setError("Введите пароль");
           return;
         }
 
         if (!imageUrl) {
-          alert("Не выбрана фотография");
+          setError("Не выбрана фотография");
           return;
         }
 
@@ -161,10 +165,16 @@ export function renderAuthPageComponent({ appEl, setUser }) {
     });
 
     // Обработка переключения режима (вход ↔ регистрация)
-    document.getElementById("toggle-button").addEventListener("click", () => {
-      isLoginMode = !isLoginMode;
-      renderForm(); // Перерисовываем форму с новым режимом
-    });
+    const toggleButton = document.getElementById("toggle-button");
+    if (toggleButton) {
+      toggleButton.addEventListener("click", () => {
+        console.log("Переключаем режим с", isLoginMode, "на", !isLoginMode);
+        isLoginMode = !isLoginMode;
+        renderForm(); // Перерисовываем форму с новым режимом
+      });
+    } else {
+      console.error("Кнопка переключения не найдена!");
+    }
   };
 
   // Инициализация формы
